@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>¿Quieres ser mi San Valentín?</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    font-family:'Arial',sans-serif;
+}
+
+.container{
+    background:white;
+    padding:40px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 0 25px rgba(0,0,0,0.3);
+    z-index:2;
+}
+
+h1{
+    color:#ff4b6e;
+    font-size:2.5em;
+}
+
+p{
+    font-size:1.2em;
+}
+
+button{
+    padding:15px 30px;
+    border:none;
+    border-radius:12px;
+    font-size:18px;
+    cursor:pointer;
+    margin:10px;
+}
+
+#yesBtn{
+    background:#4CAF50;
+    color:white;
+}
+
+#noBtn{
+    background:#ff3b3b;
+    color:white;
+    position:absolute;
+}
+
+#message{
+    margin-top:25px;
+    font-size:1.2em;
+    color:#ff4b6e;
+}
+
+/* Corazones */
+.heart{
+    position:absolute;
+    color:#ff4b6e;
+    font-size:20px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-10vh);
+    }
+    to{
+        transform:translateY(110vh);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+    <source src="valentine.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <h1>💖 ¿Quieres ser mi San Valentín? 💖</h1>
+    <p>Eres la persona más especial de mi vida</p>
+
+    <button id="yesBtn">Sí 💘</button>
+    <button id="noBtn">No 😢</button>
+
+    <div id="message"></div>
+</div>
+
+<script>
+
+const music = document.getElementById("music");
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const message = document.getElementById("message");
+
+/* Música al primer clic */
+document.body.addEventListener("click",()=>{
+    music.play();
+},{once:true});
+
+/* Botón NO huye */
+noBtn.addEventListener("mouseover",()=>{
+    let x = Math.random() * (window.innerWidth - 100);
+    let y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+/* Botón SÍ */
+yesBtn.addEventListener("click",()=>{
+    message.innerHTML = 
+"Mi mersi otro año más un 14 de febrero a tu lado y espero que toda la vida sea asi, te amo con todo mi corazón. Espero te guste este detallito que si bien no es algo común tuve que programar jejeje eres lo mejor del mundo. ❤️🥹";
+});
+
+/* Lluvia de corazones */
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random()*100+"vw";
+    heart.style.animationDuration = (2 + Math.random()*3)+"s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },5000);
+}
+
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>
